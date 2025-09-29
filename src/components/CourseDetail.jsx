@@ -1,7 +1,8 @@
+// src/components/CourseDetail.jsx
 import React from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
-// Import course images
+// Import images
 import plumbingImg from "../assets/plumbing.jpg";
 import electricalImg from "../assets/electrical.jpg";
 import carpentryImg from "../assets/carpentry.jpg";
@@ -15,87 +16,119 @@ import agricultureImg from "../assets/agriculture.jpg";
 
 export default function CourseDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
+  // Centralized course data
   const courses = {
     1: {
-      name: "Plumbing Basics",
+      title: "Plumbing Basics",
+      description: "Learn the fundamentals of plumbing, pipe fitting, and maintenance.",
       duration: "6 weeks",
       progress: "50%",
+      level: "Beginner",
+      mode: "Self-Paced",
+      labs: 4,
+      hours: 25,
       image: plumbingImg,
-      description:
-        "Learn the fundamentals of plumbing including pipe fitting, leak repair, water systems, and safety practices. This course is designed for beginners who want to enter the plumbing trade.",
     },
     2: {
-      name: "Basic Electrical Wiring",
+      title: "Basic Electrical Wiring",
+      description: "Principles of electrical circuits, residential wiring, and safety practices.",
       duration: "8 weeks",
       progress: "70%",
+      level: "Beginner",
+      mode: "Self-Paced",
+      labs: 5,
+      hours: 40,
       image: electricalImg,
-      description:
-        "This course introduces the principles of electrical circuits, residential wiring, safety measures, and installation practices. Ideal for students looking to build a career in electrical maintenance.",
     },
     3: {
-      name: "Carpentry & Woodwork",
-      duration: "10 weeks",
+      title: "Carpentry & Woodwork",
+      description: "Introduction to woodworking, tools, and construction basics.",
+      duration: "7 weeks",
       progress: "30%",
+      level: "Intermediate",
+      mode: "Instructor-Led",
+      labs: 6,
+      hours: 35,
       image: carpentryImg,
-      description:
-        "Gain hands-on experience in wood cutting, furniture making, and construction carpentry. Learn to use essential tools and follow safety protocols for real-world projects.",
     },
     4: {
-      name: "Automobile Servicing",
-      duration: "12 weeks",
+      title: "Automobile Servicing",
+      description: "Hands-on course for vehicle repair, servicing, and maintenance.",
+      duration: "10 weeks",
       progress: "10%",
+      level: "Intermediate",
+      mode: "Self-Paced",
+      labs: 8,
+      hours: 50,
       image: automobileImg,
-      description:
-        "Understand automobile components, basic maintenance, repair techniques, and diagnostics. This course helps learners develop technical expertise in automotive workshops.",
     },
     5: {
-      name: "Tailoring & Garment Making",
-      duration: "8 weeks",
+      title: "Tailoring & Garment Making",
+      description: "Learn fabric cutting, stitching, and modern garment making.",
+      duration: "5 weeks",
       progress: "20%",
+      level: "Beginner",
+      mode: "Self-Paced",
+      labs: 3,
+      hours: 20,
       image: tailoringImg,
-      description:
-        "Master tailoring skills such as stitching, measurement, and fashion design basics. Suitable for individuals who want to start a tailoring business or work in garment factories.",
     },
     6: {
-      name: "Masonry & Construction",
-      duration: "6 weeks",
+      title: "Masonry & Construction",
+      description: "Bricklaying, concrete mixing, and essential construction practices.",
+      duration: "9 weeks",
       progress: "40%",
+      level: "Intermediate",
+      mode: "Instructor-Led",
+      labs: 7,
+      hours: 45,
       image: masonryImg,
-      description:
-        "Learn bricklaying, plastering, tiling, and other essential masonry techniques. This course is aimed at learners interested in construction and civil engineering fields.",
     },
     7: {
-      name: "Computer Hardware & Networking",
-      duration: "10 weeks",
+      title: "Computer Hardware & Networking",
+      description: "PC assembly, troubleshooting, and basic networking setup.",
+      duration: "6 weeks",
       progress: "15%",
+      level: "Beginner",
+      mode: "Self-Paced",
+      labs: 4,
+      hours: 30,
       image: computerImg,
-      description:
-        "Build knowledge in computer assembly, hardware troubleshooting, and networking basics. Designed for students aiming for IT support and networking careers.",
     },
     8: {
-      name: "Hospitality & Food Service",
+      title: "Hospitality & Food Service",
+      description: "Introduction to hospitality management, food handling, and customer service.",
       duration: "8 weeks",
       progress: "25%",
+      level: "Beginner",
+      mode: "Instructor-Led",
+      labs: 5,
+      hours: 35,
       image: hospitalityImg,
-      description:
-        "This course covers food preparation, hygiene, housekeeping, and customer service in the hospitality industry. Ideal for careers in hotels and catering.",
     },
     9: {
-      name: "Welding & Fabrication",
-      duration: "12 weeks",
+      title: "Welding & Fabrication",
+      description: "Techniques of welding, cutting, and metal fabrication.",
+      duration: "7 weeks",
       progress: "35%",
+      level: "Intermediate",
+      mode: "Self-Paced",
+      labs: 6,
+      hours: 40,
       image: weldingImg,
-      description:
-        "Learn various welding techniques including arc welding, gas welding, and fabrication. Students gain practical training for careers in manufacturing and construction.",
     },
     10: {
-      name: "Agriculture & Farming Basics",
-      duration: "14 weeks",
+      title: "Agriculture & Farming Basics",
+      description: "Sustainable farming practices, soil preparation, and crop care.",
+      duration: "12 weeks",
       progress: "60%",
+      level: "Beginner",
+      mode: "Instructor-Led",
+      labs: 8,
+      hours: 60,
       image: agricultureImg,
-      description:
-        "Understand modern farming practices, crop management, soil preparation, and sustainable agriculture. Suitable for learners from rural areas aiming to improve farming efficiency.",
     },
   };
 
@@ -103,35 +136,77 @@ export default function CourseDetail() {
 
   if (!course) {
     return (
-      <div className="p-6">
-        <h2 className="text-2xl font-bold">Course Not Found</h2>
-        <Link to="/" className="text-blue-600 underline mt-4 block">
-          ⬅ Back to Dashboard
-        </Link>
+      <div className="p-10 text-center text-red-600">
+        Course not found. <button onClick={() => navigate("/")} className="underline">Go Back</button>
       </div>
     );
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      <div className="bg-white shadow-lg rounded-lg overflow-hidden">
-        <img src={course.image} alt={course.name} className="w-full h-64 object-cover" />
-        <div className="p-6">
-          <h1 className="text-3xl font-bold mb-2">{course.name}</h1>
-          <p className="text-gray-600 mb-4">{course.description}</p>
-          <div className="flex items-center space-x-6 mb-4">
-            <p>⏳ <span className="font-semibold">{course.duration}</span></p>
-            <p>📊 Progress: <span className="font-semibold">{course.progress}</span></p>
+    <div className="bg-gray-50 min-h-screen p-8">
+      {/* Hero Section */}
+      <div className="max-w-5xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+        <div className="grid md:grid-cols-2">
+          {/* Left - Image */}
+          <img
+            src={course.image}
+            alt={course.title}
+            className="w-full h-64 md:h-full object-cover"
+          />
+
+          {/* Right - Info */}
+          <div className="p-6 flex flex-col justify-between">
+            <div>
+              <span className="bg-green-100 text-green-700 text-sm px-3 py-1 rounded-full font-semibold">
+                Free Course
+              </span>
+              <h1 className="text-3xl font-bold mt-3 text-gray-800">
+                {course.title}
+              </h1>
+              <p className="text-gray-600 mt-2">{course.description}</p>
+
+              {/* Stats */}
+              <div className="grid grid-cols-2 gap-4 mt-6 text-sm">
+                <div>⏳ {course.duration}</div>
+                <div>📊 Progress: {course.progress}</div>
+                <div>🎯 {course.level}</div>
+                <div>🧪 {course.labs} Labs</div>
+                <div>⏱ {course.hours} Hours</div>
+                <div>💻 {course.mode}</div>
+              </div>
+            </div>
+
+            {/* Buttons */}
+            <div className="mt-6 flex gap-3">
+              <button
+                onClick={() => navigate("/")}
+                className="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg"
+              >
+                ← Back
+              </button>
+              <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium">
+                🚀 Get Started
+              </button>
+            </div>
           </div>
-          <Link
-            to="/"
-            className="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-          >
-            ⬅ Back to Dashboard
-          </Link>
-          <button className="ml-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
-            🚀 Get Started
-          </button>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="max-w-5xl mx-auto mt-10">
+        <div className="border-b flex gap-6 text-gray-600 font-medium">
+          <button className="pb-3 border-b-2 border-blue-600 text-blue-600">Overview</button>
+          <button className="pb-3 hover:text-blue-600">Curriculum</button>
+          <button className="pb-3 hover:text-blue-600">Resources</button>
+        </div>
+
+        {/* Overview */}
+        <div className="mt-6 bg-white p-6 rounded-lg shadow">
+          <h2 className="text-xl font-semibold mb-2">About this course</h2>
+          <p className="text-gray-700">
+            You’ll gain a solid foundation in {course.title}, with hands-on labs and practical training
+            designed for real-world applications.
+          </p>
         </div>
       </div>
     </div>
