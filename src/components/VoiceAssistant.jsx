@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Chatbot from "./Chatbot";
+import Chatbot from "./ChatbotPopup";
 import { MessageCircle } from "lucide-react"; // ✅ Lucide icon
 
 export default function VoiceAssistant() {

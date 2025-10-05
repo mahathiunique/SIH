@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
+// Components
 import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
 import AccessibilityPanel from "./components/AccessibilityPanel";
 import VoiceAssistant from "./components/VoiceAssistant";
-import Header from "./components/Header";
+import ChatbotPopup from "./components/ChatbotPopup";
+
+// Context
 import LanguageContext from "./context/LanguageContext";
 
 // Pages
@@ -12,42 +16,52 @@ import Dashboard from "./pages/Dashboard";
 import MyCourses from "./pages/MyCourses";
 import Catalog from "./pages/Catalog";
 import Profile from "./pages/Profile";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 
 export default function App() {
   const [selectedLang, setSelectedLang] = useState("English");
 
   return (
     <LanguageContext.Provider value={{ selectedLang, setSelectedLang }}>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen bg-gray-100">
         {/* Sidebar */}
         <Sidebar />
 
         {/* Main content */}
-        <main className="flex-1 flex flex-col bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-black text-white">
+        <div className="flex-1 flex flex-col">
           {/* Header */}
           <Header />
 
-          {/* Body: Left page content + Right panel */}
+          {/* Body content */}
           <div className="flex flex-1 overflow-hidden">
-            {/* Left / Page content */}
-            <div className="flex-1 overflow-y-auto p-6">
+            {/* Page content */}
+            <div className="flex-1 overflow-y-auto p-6 bg-gradient-to-b from-blue-800 via-blue-900 to-black text-white min-h-screen">
               <Routes>
+                {/* Protected / Authenticated pages */}
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/mycourses" element={<MyCourses />} />
                 <Route path="/catalog" element={<Catalog />} />
                 <Route path="/profile" element={<Profile />} />
+
+                {/* Public / Authentication pages */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
               </Routes>
             </div>
 
-            {/* Right panel */}
-            <div className="w-72 flex-shrink-0 overflow-y-auto p-6">
+            {/* Right panel - hidden on smaller screens */}
+            <div className="hidden xl:block w-72 flex-shrink-0 overflow-y-auto p-6 bg-gray-900">
               <AccessibilityPanel />
             </div>
           </div>
 
           {/* Voice Assistant */}
           <VoiceAssistant />
-        </main>
+
+          {/* Chatbot Popup */}
+          <ChatbotPopup />
+        </div>
       </div>
     </LanguageContext.Provider>
   );

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Book, Clock, UserPlus, Sliders } from "lucide-react";
+import FiltersPopup from "../components/FiltersPopup"; // Import the popup
 
 // Import local images
 import agricultureImg from "../assets/agriculture.jpg";
@@ -28,6 +30,7 @@ const courses = [
 
 export default function Catalog() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [isFilterOpen, setIsFilterOpen] = useState(false); // state to toggle filters
 
   const filteredCourses = courses.filter(
     (course) =>
@@ -37,12 +40,24 @@ export default function Catalog() {
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
-      <h2 className="text-3xl font-extrabold text-gray-900 mb-2 text-center">
-        MicroSparks Course Catalog
-      </h2>
-      <p className="text-center text-gray-600 mb-6">
-        Browse skill-based vocational training programs and start your journey today.
-      </p>
+      {/* Header */}
+      <div className="flex flex-col md:flex-row justify-between items-center mb-6">
+        <div>
+          <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
+            MicroSparks Course Catalog
+          </h2>
+          <p className="text-gray-600">
+            Browse skill-based vocational training programs and start your journey today.
+          </p>
+        </div>
+        {/* Filters button */}
+        <button
+          className="flex items-center mt-4 md:mt-0 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          onClick={() => setIsFilterOpen(true)} // open the popup
+        >
+          <Sliders size={18} className="mr-2" /> Filters
+        </button>
+      </div>
 
       {/* Search bar */}
       <div className="flex justify-center mb-10">
@@ -55,6 +70,7 @@ export default function Catalog() {
         />
       </div>
 
+      {/* Courses grid */}
       <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
         {filteredCourses.length > 0 ? (
           filteredCourses.map((course) => (
@@ -68,21 +84,23 @@ export default function Catalog() {
                 className="w-full h-48 object-cover"
               />
               <div className="p-4">
-                <h3 className="text-xl font-bold text-gray-800 mb-1">
-                  {course.title}
+                <h3 className="text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+                  <Book size={20} /> {course.title}
                 </h3>
-                <p className="text-gray-600 mb-2">{course.desc}</p>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="inline-block bg-blue-200 text-blue-800 text-sm px-2 py-1 rounded-full">
-                    {course.level}
+                <p className="text-gray-600 mb-3">{course.desc}</p>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="inline-flex items-center gap-1 bg-blue-200 text-blue-800 text-sm px-2 py-1 rounded-full">
+                    <UserPlus size={14} /> {course.level}
                   </span>
-                  <span className="text-gray-500 text-sm">{course.duration}</span>
+                  <span className="inline-flex items-center gap-1 text-gray-500 text-sm">
+                    <Clock size={14} /> {course.duration}
+                  </span>
                 </div>
-              </div>
-              <div className="p-4 border-t text-center">
-                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-                  Enroll Now
-                </button>
+                <div className="text-center">
+                  <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors inline-flex items-center gap-2">
+                    <UserPlus size={16} /> Enroll Now
+                  </button>
+                </div>
               </div>
             </div>
           ))
@@ -92,6 +110,12 @@ export default function Catalog() {
           </p>
         )}
       </div>
+
+      {/* Filters Popup */}
+      <FiltersPopup
+        isOpen={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
+      />
     </div>
   );
 }
