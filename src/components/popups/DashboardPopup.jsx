@@ -2,6 +2,7 @@ import React from "react";
 import courses from "../../data/courses";
 import { Link } from "react-router-dom";
 
+
 const DashboardPopup = ({ onClose }) => {
   const enrolled = courses.slice(0, 3); // sample enrolled items
 

@@ -1,4 +1,6 @@
+// src/components/Login.jsx
 import React, { useState } from "react";
+import { User, Mail, Lock, LogIn } from "lucide-react";
 
 export default function Login() {
   const [form, setForm] = useState({
@@ -24,44 +26,54 @@ export default function Login() {
           Login
         </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-gray-700">Name</label>
+          {/* Name */}
+          <div className="flex items-center gap-2 border px-3 py-2 rounded focus-within:ring focus-within:ring-blue-300">
+            <User size={18} className="text-gray-400" />
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
+              placeholder="Name"
               required
-              className="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-blue-300"
+              className="w-full outline-none"
             />
           </div>
-          <div>
-            <label className="block text-gray-700">Email</label>
+
+          {/* Email */}
+          <div className="flex items-center gap-2 border px-3 py-2 rounded focus-within:ring focus-within:ring-blue-300">
+            <Mail size={18} className="text-gray-400" />
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={handleChange}
+              placeholder="Email"
               required
-              className="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-blue-300"
+              className="w-full outline-none"
             />
           </div>
-          <div>
-            <label className="block text-gray-700">Password</label>
+
+          {/* Password */}
+          <div className="flex items-center gap-2 border px-3 py-2 rounded focus-within:ring focus-within:ring-blue-300">
+            <Lock size={18} className="text-gray-400" />
             <input
               type="password"
               name="password"
               value={form.password}
               onChange={handleChange}
+              placeholder="Password"
               required
-              className="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:ring-blue-300"
+              className="w-full outline-none"
             />
           </div>
+
+          {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+            className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
           >
-            Login
+            <LogIn size={18} /> Login
           </button>
         </form>
       </div>

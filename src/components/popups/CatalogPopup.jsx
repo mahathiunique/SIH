@@ -41,3 +41,4 @@ const CatalogPopup = ({ onClose }) => {
 };
 
 export default CatalogPopup;
+

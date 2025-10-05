@@ -1,51 +1,35 @@
-// src/components/Sidebar.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import DashboardPopup from "./popups/DashboardPopup";
-import MyCoursesPopup from "./popups/MyCoursesPopup";
-import CatalogPopup from "./popups/CatalogPopup";
-import TermDeckPopup from "./popups/TermDeckPopup";
-import SocialPopup from "./popups/SocialPopup";
+import { Home, Book, Folder, User } from "lucide-react";
 
-const Sidebar = () => {
+export default function Sidebar() {
   const navigate = useNavigate();
-  const [popup, setPopup] = useState(null);
+  const [active, setActive] = useState("Dashboard");
 
-  const handleClick = (option) => {
-    // 👉 Change this to navigate("/route") if you prefer full pages
-    setPopup(option);
-  };
-
-  const closePopup = () => setPopup(null);
+  const menuItems = [
+    { name: "Dashboard", route: "/", icon: <Home size={18} /> },
+    { name: "My Courses", route: "/mycourses", icon: <Book size={18} /> },
+    { name: "Catalog", route: "/catalog", icon: <Folder size={18} /> },
+    { name: "Profile", route: "/profile", icon: <User size={18} /> },
+  ];
 
   return (
-    <div className="sidebar bg-blue-900 text-white w-64 p-5 flex flex-col gap-4">
-      <h2 className="text-xl font-bold mb-4">Skill India</h2>
-
-      <button onClick={() => handleClick("dashboard")} className="hover:underline text-left">
-        📊 Dashboard
-      </button>
-      <button onClick={() => handleClick("courses")} className="hover:underline text-left">
-        📘 My Courses
-      </button>
-      <button onClick={() => handleClick("catalog")} className="hover:underline text-left">
-        📂 Course Catalog
-      </button>
-      <button onClick={() => handleClick("termdeck")} className="hover:underline text-left">
-        📝 My Term Deck
-      </button>
-      <button onClick={() => handleClick("social")} className="hover:underline text-left">
-        👥 Social/Peer Rooms
-      </button>
-
-      {/* Popups */}
-      {popup === "dashboard" && <DashboardPopup onClose={closePopup} />}
-      {popup === "courses" && <MyCoursesPopup onClose={closePopup} />}
-      {popup === "catalog" && <CatalogPopup onClose={closePopup} />}
-      {popup === "termdeck" && <TermDeckPopup onClose={closePopup} />}
-      {popup === "social" && <SocialPopup onClose={closePopup} />}
+    <div className="flex flex-col p-4 bg-gradient-to-b from-blue-900 to-blue-500 h-screen sticky top-0 shadow-lg">
+      {menuItems.map((item) => (
+        <button
+          key={item.name}
+          onClick={() => {
+            setActive(item.name);
+            navigate(item.route);
+          }}
+          className={`flex items-center gap-2 p-2 mb-2 rounded font-semibold w-full text-white transition ${
+            active === item.name ? "bg-blue-700" : "bg-white/10"
+          }`}
+        >
+          {item.icon}
+          {item.name}
+        </button>
+      ))}
     </div>
   );
-};
-
-export default Sidebar;
+}

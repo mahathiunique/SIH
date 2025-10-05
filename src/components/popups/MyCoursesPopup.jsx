@@ -3,6 +3,7 @@ import React from "react";
 import courses from "../../data/courses";
 import { Link } from "react-router-dom";
 
+
 const MyCoursesPopup = ({ onClose }) => {
   // enrolled = those with progress > 0
   const myCourses = courses.filter((c) => typeof c.progress === "number" && c.progress > 0);

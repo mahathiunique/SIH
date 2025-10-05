@@ -1,55 +1,53 @@
-// src/App.jsx
 import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import Sidebar from "./components/Sidebar";
-import ContinueLearning from "./components/ContinueLearning";
 import AccessibilityPanel from "./components/AccessibilityPanel";
 import VoiceAssistant from "./components/VoiceAssistant";
 import Header from "./components/Header";
 import LanguageContext from "./context/LanguageContext";
 
-// ✅ Popup imports
-import DashboardPopup from "./components/popups/DashboardPopup";
-import MyCoursesPopup from "./components/popups/MyCoursesPopup";
-import CatalogPopup from "./components/popups/CatalogPopup";
-import TermDeckPopup from "./components/popups/TermDeckPopup";
-import SocialPopup from "./components/popups/SocialPopup";
+// Pages
+import Dashboard from "./pages/Dashboard";
+import MyCourses from "./pages/MyCourses";
+import Catalog from "./pages/Catalog";
+import Profile from "./pages/Profile";
 
 export default function App() {
   const [selectedLang, setSelectedLang] = useState("English");
-  const [popup, setPopup] = useState(null); // ✅ state to manage which popup is open
-
-  const closePopup = () => setPopup(null);
 
   return (
     <LanguageContext.Provider value={{ selectedLang, setSelectedLang }}>
       <div className="flex min-h-screen">
-        {/* Sidebar with popup trigger */}
-        <Sidebar setPopup={setPopup} />
+        {/* Sidebar */}
+        <Sidebar />
 
-        {/* Main */}
-        <main className="flex-1 bg-gray-100 p-6 relative">
+        {/* Main content */}
+        <main className="flex-1 flex flex-col bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-black text-white">
           {/* Header */}
           <Header />
 
-          <div className="grid grid-cols-3 gap-6 mt-6">
-            <div className="col-span-2">
-              <ContinueLearning />
+          {/* Body: Left page content + Right panel */}
+          <div className="flex flex-1 overflow-hidden">
+            {/* Left / Page content */}
+            <div className="flex-1 overflow-y-auto p-6">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/mycourses" element={<MyCourses />} />
+                <Route path="/catalog" element={<Catalog />} />
+                <Route path="/profile" element={<Profile />} />
+              </Routes>
             </div>
-            <div>
+
+            {/* Right panel */}
+            <div className="w-72 flex-shrink-0 overflow-y-auto p-6">
               <AccessibilityPanel />
             </div>
           </div>
 
-          {/* ✅ Render Popups */}
-          {popup === "dashboard" && <DashboardPopup onClose={closePopup} />}
-          {popup === "courses" && <MyCoursesPopup onClose={closePopup} />}
-          {popup === "catalog" && <CatalogPopup onClose={closePopup} />}
-          {popup === "termdeck" && <TermDeckPopup onClose={closePopup} />}
-          {popup === "social" && <SocialPopup onClose={closePopup} />}
+          {/* Voice Assistant */}
+          <VoiceAssistant />
         </main>
-
-        {/* Voice Assistant button */}
-        <VoiceAssistant />
       </div>
     </LanguageContext.Provider>
   );

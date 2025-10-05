@@ -28,13 +28,13 @@ export default function ContinueLearning() {
 
   return (
     <section className="my-6">
-      <h2 className="text-xl font-bold mb-4">Continue Learning</h2>
+      <h2 className="text-xl font-bold text-white mb-4">Continue Learning</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {courses.map((course) => (
           <Link
             to={`/course/${course.id}`}
             key={course.id}
-            className="bg-white shadow rounded-lg hover:shadow-lg transition overflow-hidden"
+            className="bg-white text-black shadow rounded-lg hover:shadow-xl transition transform hover:-translate-y-1 overflow-hidden"
           >
             <img
               src={course.image}
@@ -43,7 +43,7 @@ export default function ContinueLearning() {
             />
             <div className="p-4">
               <p className="font-semibold">{course.name}</p>
-              <p className="text-sm text-gray-500">{course.progress}</p>
+              <p className="text-sm text-gray-600">{course.progress}</p>
             </div>
           </Link>
         ))}
